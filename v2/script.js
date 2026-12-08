@@ -56,6 +56,7 @@ const catalogPanel = document.querySelector('#catalog-panel');
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileSearchToggle = document.querySelector('.mobile-search-toggle');
 const mainNav = document.querySelector('.main-nav');
+let searchCloseTimer;
 const navSearchToggle = document.querySelector('.nav-search-toggle');
 const navSearchInput = document.querySelector('.nav-search input');
 const navReturnToggle = document.querySelector('.nav-return-toggle');
@@ -124,13 +125,31 @@ function setMenu(open) {
 }
 
 function setSearch(open) {
-  mainNav.style.width = open && window.innerWidth > 1280 ? `${mainNav.offsetWidth}px` : '';
+  window.clearTimeout(searchCloseTimer);
+  const desktopSearch = window.innerWidth > 1280;
+  if (open && desktopSearch) {
+    mainNav.style.width = `${mainNav.offsetWidth}px`;
+    // Commit the starting width before the search-open styles begin transitioning.
+    mainNav.getBoundingClientRect();
+  }
   header.classList.toggle('search-open', open);
   navSearchToggle.setAttribute('aria-expanded', String(open));
   mobileSearchToggle.setAttribute('aria-expanded', String(open));
   navSearchInput.tabIndex = open ? 0 : -1;
-  if (!open) searchResults.hidden = true;
+  if (!open) {
+    searchResults.hidden = true;
+    searchCloseTimer = window.setTimeout(() => {
+      mainNav.style.width = '';
+    }, 360);
+  }
 }
+
+navSearchInput.closest('.nav-search').addEventListener('transitionend', (event) => {
+  if (event.propertyName === 'width' && !header.classList.contains('search-open')) {
+    window.clearTimeout(searchCloseTimer);
+    mainNav.style.width = '';
+  }
+});
 
 function bindSearchResults(input, results) {
   const form = input.closest('form');

@@ -301,6 +301,13 @@ svg {
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
+  max-width: 1000px;
+  overflow: hidden;
+  flex: 0 1 auto;
+  opacity: 1;
+  transform: translateX(0);
+  transition: max-width 320ms cubic-bezier(.22, .75, .25, 1), opacity 180ms ease, transform 320ms cubic-bezier(.22, .75, .25, 1);
 }
 
 .main-nav a {
@@ -326,7 +333,7 @@ svg {
   border-radius: 999px;
   background: var(--surface);
   flex: none;
-  transition: width 200ms ease;
+  transition: width 320ms cubic-bezier(.22, .75, .25, 1);
 }
 
 .nav-search-toggle,
@@ -349,6 +356,11 @@ svg {
 .nav-return-toggle:hover {
   background: var(--panel-strong);
   color: var(--accent);
+}
+
+.site-header.search-open .nav-search-toggle:hover {
+  background: var(--surface);
+  color: var(--text);
 }
 
 .nav-search-toggle svg,
@@ -381,11 +393,21 @@ svg {
 }
 
 .nav-return-toggle {
-  display: none;
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: width 320ms cubic-bezier(.22, .75, .25, 1), opacity 160ms ease, visibility 0s linear 320ms;
 }
 
 .site-header.search-open .nav-search {
   width: calc(100% - 52px);
+}
+
+.site-header.search-open .main-nav {
+  justify-content: flex-start;
 }
 
 .site-header.search-open .nav-search input {
@@ -396,11 +418,18 @@ svg {
 }
 
 .site-header.search-open .nav-links {
-  display: none;
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(12px);
+  pointer-events: none;
 }
 
 .site-header.search-open .nav-return-toggle {
-  display: grid;
+  width: 40px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: width 320ms cubic-bezier(.22, .75, .25, 1), opacity 160ms ease, visibility 0s;
 }
 
 .search-results {
@@ -829,7 +858,7 @@ svg {
 
 .chip-visual img,
 .tool-card img.tool-symbol,
-.solution-visual img {
+.solution-visual img:where(:not(.solution-glass)) {
   filter: hue-rotate(145deg);
 }
 
@@ -1503,6 +1532,7 @@ svg {
 
 .solution-visual {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   height: 128px;
   margin: 0 0 24px;
@@ -2655,6 +2685,7 @@ svg {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
+    max-width: none;
   }
 
   .main-nav a {
@@ -3100,6 +3131,10 @@ svg {
 
   .site-header.search-open .nav-links {
     display: grid;
+    max-width: none;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
 }
 

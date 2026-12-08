@@ -1,0 +1,479 @@
+{
+  "components": [],
+  "kind": "approved",
+  "policy": {
+    "definitionFiles": [
+      "internal.css",
+      "styles.css"
+    ],
+    "exceptions": [],
+    "exclude": [
+      "**/.next/**",
+      "**/.nuxt/**",
+      "**/build/**",
+      "**/coverage/**",
+      "**/dist/**",
+      "**/v2/**",
+      "**/vendor/**"
+    ],
+    "include": [
+      "**/*.css",
+      "**/*.html"
+    ],
+    "rules": {
+      "duplicate-css": "warning",
+      "literal-in-consumer": "warning",
+      "token-value": "error"
+    }
+  },
+  "schemaVersion": 1,
+  "tokens": [
+    {
+      "cssVar": "--accent",
+      "id": "color.accent",
+      "label": "Каталог, активные состояния, фокус",
+      "scope": "base",
+      "type": "color",
+      "value": "#008a45"
+    },
+    {
+      "cssVar": "--accent-active",
+      "id": "color.accent-active",
+      "label": "Active основной зелёной кнопки",
+      "scope": "base",
+      "type": "color",
+      "value": "#006331"
+    },
+    {
+      "cssVar": "--accent-glass",
+      "id": "color.accent-glass",
+      "label": "Стеклянный акцент",
+      "scope": "base",
+      "type": "color",
+      "value": "rgba(0, 138, 69, 0.85)"
+    },
+    {
+      "cssVar": "--accent-hover",
+      "id": "color.accent-hover",
+      "label": "Hover основной зелёной кнопки",
+      "scope": "base",
+      "type": "color",
+      "value": "#00763b"
+    },
+    {
+      "cssVar": "--accent-light",
+      "id": "color.accent-light",
+      "label": "Светлый акцент",
+      "scope": "base",
+      "type": "color",
+      "value": "#00a651"
+    },
+    {
+      "cssVar": "--accent-soft",
+      "id": "color.accent-soft",
+      "label": "Мягкое выделение и drag-and-drop",
+      "scope": "base",
+      "type": "color",
+      "value": "#e3f6eb"
+    },
+    {
+      "cssVar": null,
+      "id": "color.arrow-circle",
+      "label": "Светлый круг стрелки инструмента",
+      "scope": "base",
+      "type": "color",
+      "value": "#e6e7e9"
+    },
+    {
+      "cssVar": "--border",
+      "id": "color.border",
+      "label": "Функциональные границы",
+      "scope": "base",
+      "type": "color",
+      "value": "#dfe3e6"
+    },
+    {
+      "cssVar": "--dark-hover",
+      "id": "color.dark-hover",
+      "label": "Hover тёмных кнопок и CTA",
+      "scope": "base",
+      "type": "color",
+      "value": "#2e3440"
+    },
+    {
+      "cssVar": null,
+      "id": "color.dropzone-dash",
+      "label": "Пунктир dropzone",
+      "scope": "base",
+      "type": "color",
+      "value": "#c9cbd0"
+    },
+    {
+      "cssVar": null,
+      "id": "color.illustration-line",
+      "label": "Приглушённые линии иллюстраций",
+      "scope": "base",
+      "type": "color",
+      "value": "#a7acb1"
+    },
+    {
+      "cssVar": null,
+      "id": "color.nav",
+      "label": "Навигация",
+      "scope": "base",
+      "type": "color",
+      "value": "#414448"
+    },
+    {
+      "cssVar": null,
+      "id": "color.neutral",
+      "label": "Нейтральная точка отсутствия",
+      "scope": "base",
+      "type": "color",
+      "value": "#92989e"
+    },
+    {
+      "cssVar": "--page",
+      "id": "color.page",
+      "label": "Фон страницы",
+      "scope": "base",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "cssVar": "--panel",
+      "id": "color.panel",
+      "label": "Карточки, поля, светлые секции",
+      "scope": "base",
+      "type": "color",
+      "value": "#f4f5f6"
+    },
+    {
+      "cssVar": "--panel-strong",
+      "id": "color.panel-strong",
+      "label": "Вторичные поверхности и hover",
+      "scope": "base",
+      "type": "color",
+      "value": "#e9ebed"
+    },
+    {
+      "cssVar": null,
+      "id": "color.procurement-gradient-to",
+      "label": "Градиент закупок, конец",
+      "scope": "base",
+      "type": "color",
+      "value": "#094c2b"
+    },
+    {
+      "cssVar": null,
+      "id": "color.stats-gradient-from",
+      "label": "Градиент статистики, начало",
+      "scope": "base",
+      "type": "color",
+      "value": "#364f40"
+    },
+    {
+      "cssVar": null,
+      "id": "color.stats-gradient-to",
+      "label": "Градиент статистики, конец",
+      "scope": "base",
+      "type": "color",
+      "value": "#243b2d"
+    },
+    {
+      "cssVar": "--success",
+      "id": "color.success",
+      "label": "Семантический статус наличия",
+      "scope": "base",
+      "type": "color",
+      "value": "#008a45"
+    },
+    {
+      "cssVar": "--surface",
+      "id": "color.surface",
+      "label": "Контрастные карточки, кнопки, формы",
+      "scope": "base",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "cssVar": "--surface-glass",
+      "id": "color.surface-glass",
+      "label": "Стеклянная поверхность",
+      "scope": "base",
+      "type": "color",
+      "value": "rgba(244, 245, 246, 0.7)"
+    },
+    {
+      "cssVar": "--surface-glass-hover",
+      "id": "color.surface-glass-hover",
+      "label": "Hover стеклянной поверхности",
+      "scope": "base",
+      "type": "color",
+      "value": "rgba(255, 255, 255, 0.85)"
+    },
+    {
+      "cssVar": "--surface-glass-strong",
+      "id": "color.surface-glass-strong",
+      "label": "Стеклянная поверхность сильная",
+      "scope": "base",
+      "type": "color",
+      "value": "#ffffff99"
+    },
+    {
+      "cssVar": "--text",
+      "id": "color.text",
+      "label": "Основной текст и тёмные поверхности",
+      "scope": "base",
+      "type": "color",
+      "value": "#141b1f"
+    },
+    {
+      "cssVar": null,
+      "id": "color.text-on-dark",
+      "label": "Вторичный текст на тёмном фоне",
+      "scope": "base",
+      "type": "color",
+      "value": "rgba(255, 255, 255, 0.72)"
+    },
+    {
+      "cssVar": "--text-secondary",
+      "id": "color.text-secondary",
+      "label": "Описания и метаданные",
+      "scope": "base",
+      "type": "color",
+      "value": "#5b6470"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-12",
+      "scope": "base",
+      "type": "font-size",
+      "value": "12px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-13",
+      "scope": "base",
+      "type": "font-size",
+      "value": "13px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-14",
+      "scope": "base",
+      "type": "font-size",
+      "value": "14px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-15",
+      "scope": "base",
+      "type": "font-size",
+      "value": "15px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-16",
+      "scope": "base",
+      "type": "font-size",
+      "value": "16px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-17",
+      "scope": "base",
+      "type": "font-size",
+      "value": "17px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-20",
+      "scope": "base",
+      "type": "font-size",
+      "value": "20px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-24",
+      "scope": "base",
+      "type": "font-size",
+      "value": "24px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-30",
+      "scope": "base",
+      "type": "font-size",
+      "value": "30px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-37",
+      "scope": "base",
+      "type": "font-size",
+      "value": "37px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-50-67",
+      "scope": "base",
+      "type": "font-size",
+      "value": "50.67px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-56",
+      "scope": "base",
+      "type": "font-size",
+      "value": "56px"
+    },
+    {
+      "cssVar": null,
+      "id": "font-size-72",
+      "scope": "base",
+      "type": "font-size",
+      "value": "72px"
+    },
+    {
+      "cssVar": null,
+      "id": "radius.compact",
+      "label": "Компактные изображения, mobile-элементы",
+      "scope": "base",
+      "type": "radius",
+      "value": "8px"
+    },
+    {
+      "cssVar": "--radius-control",
+      "id": "radius.control",
+      "label": "Поля, FAQ, небольшие панели",
+      "scope": "base",
+      "type": "radius",
+      "value": "16px"
+    },
+    {
+      "cssVar": null,
+      "id": "radius.image",
+      "label": "Изображения внутри карточек",
+      "scope": "base",
+      "type": "radius",
+      "value": "12px"
+    },
+    {
+      "cssVar": "--radius-large",
+      "id": "radius.large",
+      "label": "Хиро, крупные плашки, футер",
+      "scope": "base",
+      "type": "radius",
+      "value": "28px"
+    },
+    {
+      "cssVar": null,
+      "id": "radius.none",
+      "label": "Сброс скругления",
+      "scope": "base",
+      "type": "radius",
+      "value": "0px"
+    },
+    {
+      "cssVar": "--radius-panel",
+      "id": "radius.panel",
+      "label": "Обычные карточки и белая форма",
+      "scope": "base",
+      "type": "radius",
+      "value": "20px"
+    },
+    {
+      "cssVar": null,
+      "id": "radius.pill",
+      "label": "Кнопки, чипы, статусы",
+      "scope": "base",
+      "type": "radius",
+      "value": "999px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-0",
+      "scope": "base",
+      "type": "space",
+      "value": "0px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-12",
+      "scope": "base",
+      "type": "space",
+      "value": "12px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-16",
+      "scope": "base",
+      "type": "space",
+      "value": "16px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-20",
+      "scope": "base",
+      "type": "space",
+      "value": "20px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-24",
+      "scope": "base",
+      "type": "space",
+      "value": "24px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-32",
+      "scope": "base",
+      "type": "space",
+      "value": "32px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-4",
+      "scope": "base",
+      "type": "space",
+      "value": "4px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-40",
+      "scope": "base",
+      "type": "space",
+      "value": "40px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-48",
+      "scope": "base",
+      "type": "space",
+      "value": "48px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-64",
+      "scope": "base",
+      "type": "space",
+      "value": "64px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-8",
+      "scope": "base",
+      "type": "space",
+      "value": "8px"
+    },
+    {
+      "cssVar": null,
+      "id": "space-80",
+      "scope": "base",
+      "type": "space",
+      "value": "80px"
+    }
+  ]
+}

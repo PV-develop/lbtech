@@ -8,11 +8,13 @@ function updateStickyHeader() {
 window.addEventListener('scroll', updateStickyHeader, { passive: true });
 updateStickyHeader();
 
-const heroSlider = document.querySelector('.hero-media');
-
-if (heroSlider && !heroSlider.dataset.sliderInitialized) {
+document.querySelectorAll('.hero-media').forEach((heroSlider) => {
+  if (heroSlider.dataset.sliderInitialized) return;
   heroSlider.dataset.sliderInitialized = 'true';
   const slides = [...heroSlider.querySelectorAll('.hero-slide')];
+  const syncSlides = heroSlider.dataset.slideSync
+    ? [...document.querySelectorAll(`${heroSlider.dataset.slideSync} .hero-slide`)]
+    : [];
   const captionTitle = heroSlider.querySelector('.hero-media-caption strong');
   const captionDescription = heroSlider.querySelector('.hero-media-caption span');
   let activeSlide = slides.findIndex((slide) => slide.classList.contains('is-active'));
@@ -20,8 +22,10 @@ if (heroSlider && !heroSlider.dataset.sliderInitialized) {
 
   function showSlide(index, direction = 1) {
     const previousSlide = slides[activeSlide];
+    const previousSync = syncSlides[activeSlide];
     activeSlide = (index + slides.length) % slides.length;
     const nextSlide = slides[activeSlide];
+    const nextSync = syncSlides[activeSlide];
 
     window.clearTimeout(transitionTimeout);
     slides.forEach((slide) => {
@@ -29,12 +33,25 @@ if (heroSlider && !heroSlider.dataset.sliderInitialized) {
     });
     previousSlide.classList.add(direction > 0 ? 'is-leaving-to-left' : 'is-leaving-to-right');
     nextSlide.classList.add('is-active', direction > 0 ? 'is-entering-from-right' : 'is-entering-from-left');
-    captionTitle.textContent = slides[activeSlide].dataset.title;
-    captionDescription.textContent = slides[activeSlide].dataset.description;
+    if (nextSync) {
+      syncSlides.forEach((slide) => {
+        slide.classList.remove('is-active', 'is-entering-from-top', 'is-entering-from-bottom', 'is-leaving-to-top', 'is-leaving-to-bottom');
+      });
+      previousSync.classList.add(direction > 0 ? 'is-leaving-to-bottom' : 'is-leaving-to-top');
+      nextSync.classList.add('is-active', direction > 0 ? 'is-entering-from-top' : 'is-entering-from-bottom');
+    }
+    if (captionTitle && captionDescription) {
+      captionTitle.textContent = nextSlide.dataset.title || '';
+      captionDescription.textContent = nextSlide.dataset.description || '';
+    }
 
     transitionTimeout = window.setTimeout(() => {
       previousSlide.classList.remove('is-leaving-to-left', 'is-leaving-to-right');
       nextSlide.classList.remove('is-entering-from-right', 'is-entering-from-left');
+      if (nextSync) {
+        previousSync.classList.remove('is-leaving-to-top', 'is-leaving-to-bottom');
+        nextSync.classList.remove('is-entering-from-top', 'is-entering-from-bottom');
+      }
     }, 200);
   }
 
@@ -47,24 +64,48 @@ if (heroSlider && !heroSlider.dataset.sliderInitialized) {
 
   const autoplayInterval = 4000;
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.setInterval(() => showSlide(activeSlide + 1, 1), autoplayInterval);
+    let autoplayId = null;
+
+    function startAutoplay() {
+      if (autoplayId) return;
+      autoplayId = window.setInterval(() => showSlide(activeSlide + 1, 1), autoplayInterval);
+    }
+
+    function stopAutoplay() {
+      window.clearInterval(autoplayId);
+      autoplayId = null;
+    }
+
+    heroSlider.addEventListener('mouseenter', stopAutoplay);
+    heroSlider.addEventListener('mouseleave', startAutoplay);
+    heroSlider.addEventListener('focusin', stopAutoplay);
+    heroSlider.addEventListener('focusout', startAutoplay);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopAutoplay();
+      } else {
+        startAutoplay();
+      }
+    });
+
+    startAutoplay();
   }
-}
+});
 
 const catalogToggle = document.querySelector('.catalog-toggle');
 const catalogPanel = document.querySelector('#catalog-panel');
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileSearchToggle = document.querySelector('.mobile-search-toggle');
 const mainNav = document.querySelector('.main-nav');
+let searchCloseTimer;
 const navSearchToggle = document.querySelector('.nav-search-toggle');
 const navSearchInput = document.querySelector('.nav-search input');
 const navReturnToggle = document.querySelector('.nav-return-toggle');
 const searchResults = document.querySelector('#search-results');
 
-const seriesGrid = document.querySelector('#series-grid');
-if (seriesGrid) {
+document.querySelectorAll('.series-grid[id]').forEach((seriesGrid) => {
   const seriesCards = [...seriesGrid.querySelectorAll('.product-card')];
-  const seriesButtons = [...document.querySelectorAll('[data-series-direction]')];
+  const seriesButtons = [...document.querySelectorAll(`[data-series-direction][aria-controls="${seriesGrid.id}"]`)];
   let seriesScrollFrame = 0;
 
   function updateSeriesControls() {
@@ -90,7 +131,7 @@ if (seriesGrid) {
   }, { passive: true });
   window.addEventListener('resize', updateSeriesControls);
   updateSeriesControls();
-}
+});
 
 function positionCatalogPanel() {
   const gap = Number.parseFloat(getComputedStyle(catalogPanel).getPropertyValue('--catalog-gap')) || 0;
@@ -98,14 +139,26 @@ function positionCatalogPanel() {
   catalogPanel.style.setProperty('--catalog-panel-top', `${Math.ceil(top)}px`);
 }
 
+let catalogCloseTimer;
+
 function setCatalog(open) {
-  if (open) positionCatalogPanel();
-  catalogPanel.hidden = !open;
+  window.clearTimeout(catalogCloseTimer);
+  if (open) {
+    positionCatalogPanel();
+    catalogPanel.hidden = false;
+    catalogPanel.getBoundingClientRect();
+    catalogPanel.classList.add('is-open');
+  } else {
+    catalogPanel.classList.remove('is-open');
+    catalogCloseTimer = window.setTimeout(() => {
+      catalogPanel.hidden = true;
+    }, 240);
+  }
   navShell.classList.toggle('is-catalog-open', open);
   catalogToggle.setAttribute('aria-expanded', String(open));
   catalogToggle.setAttribute('aria-label', open ? 'Закрыть каталог' : 'Открыть каталог');
-  catalogToggle.querySelector('.catalog-icon').hidden = open;
-  catalogToggle.querySelector('.catalog-close-icon').hidden = !open;
+  catalogToggle.classList.add('has-toggled');
+  catalogToggle.querySelector('.catalog-close-icon').hidden = false;
   catalogToggle.querySelector('.catalog-label').textContent = open ? 'Закрыть' : 'Каталог';
 }
 
@@ -124,13 +177,31 @@ function setMenu(open) {
 }
 
 function setSearch(open) {
-  mainNav.style.width = open && window.innerWidth > 1280 ? `${mainNav.offsetWidth}px` : '';
+  window.clearTimeout(searchCloseTimer);
+  const desktopSearch = window.innerWidth > 1400;
+  if (open && desktopSearch) {
+    mainNav.style.width = `${mainNav.offsetWidth}px`;
+    // Commit the starting width before the search-open styles begin transitioning.
+    mainNav.getBoundingClientRect();
+  }
   header.classList.toggle('search-open', open);
   navSearchToggle.setAttribute('aria-expanded', String(open));
   mobileSearchToggle.setAttribute('aria-expanded', String(open));
   navSearchInput.tabIndex = open ? 0 : -1;
-  if (!open) searchResults.hidden = true;
+  if (!open) {
+    searchResults.hidden = true;
+    searchCloseTimer = window.setTimeout(() => {
+      mainNav.style.width = '';
+    }, 360);
+  }
 }
+
+navSearchInput.closest('.nav-search').addEventListener('transitionend', (event) => {
+  if (event.propertyName === 'width' && !header.classList.contains('search-open')) {
+    window.clearTimeout(searchCloseTimer);
+    mainNav.style.width = '';
+  }
+});
 
 function bindSearchResults(input, results) {
   const form = input.closest('form');
@@ -180,7 +251,7 @@ function bindSearchResults(input, results) {
 bindSearchResults(navSearchInput, searchResults);
 
 catalogToggle.addEventListener('click', () => {
-  const open = catalogPanel.hidden;
+  const open = !catalogPanel.classList.contains('is-open');
   setCatalog(open);
   if (open) {
     setMenu(false);
@@ -224,7 +295,13 @@ document.querySelectorAll('.main-nav a').forEach((link) => {
 });
 
 document.addEventListener('click', (event) => {
-  if (!catalogPanel.hidden && !header.contains(event.target)) setCatalog(false);
+  if (header.contains(event.target)) return;
+  if (!catalogPanel.hidden) setCatalog(false);
+  if (header.classList.contains('nav-open')) {
+    setMenu(false);
+    if (window.innerWidth <= 1400) setSearch(false);
+  }
+  if (!searchResults.hidden) searchResults.hidden = true;
 });
 
 document.addEventListener('keydown', (event) => {
@@ -246,24 +323,31 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('resize', () => {
   setSearch(false);
   mainNav.style.width = '';
-  if (window.innerWidth > 1280) setMenu(false);
+  if (window.innerWidth > 1400) setMenu(false);
 });
 
-const requestForm = document.querySelector('#request-form');
+document.querySelectorAll('form.request-form').forEach((requestForm) => {
+  const uploadZone = requestForm.querySelector('.upload-zone');
 
-if (requestForm) {
-  const uploadZone = document.querySelector('#upload-zone');
-  const fileInput = document.querySelector('#spec-file');
-  const fileName = document.querySelector('#file-name');
-  const uploadTitle = document.querySelector('#upload-title');
-  const feedback = document.querySelector('#form-feedback');
+  if (!uploadZone) return;
+
+  const fileInput = uploadZone.querySelector('input[type="file"]');
+  const uploadTitle = uploadZone.querySelector('strong');
+  const fileName = uploadTitle.nextElementSibling;
+  const feedback = requestForm.querySelector('.form-feedback');
 
   function showFile(file) {
     if (!file) return;
-    if (!/\.(xls|xlsx|pdf)$/i.test(file.name)) {
+    const accepted = (fileInput.getAttribute('accept') || '')
+      .split(',')
+      .map((extension) => extension.trim())
+      .filter(Boolean);
+    const isAccepted = accepted.length === 0
+      || accepted.some((extension) => file.name.toLowerCase().endsWith(extension.toLowerCase()));
+    if (!isAccepted) {
       fileInput.value = '';
       uploadTitle.textContent = 'Перетащите файл или выберите на компьютере';
-      fileName.textContent = 'Нужен файл .xls, .xlsx или .pdf';
+      fileName.textContent = `Нужен файл ${accepted.join(' / ')}`;
       return;
     }
     uploadTitle.textContent = file.name;
@@ -300,4 +384,4 @@ if (requestForm) {
     feedback.textContent = 'Демо: заявка заполнена. Данные не отправляются — для этого нужен серверный обработчик.';
     feedback.classList.add('is-visible');
   });
-}
+});

@@ -1,0 +1,869 @@
+{
+  "baseRevision": null,
+  "changes": [
+    {
+      "id": "color.accent",
+      "op": "add",
+      "token": {
+        "cssVar": "--accent",
+        "id": "color.accent",
+        "label": "Каталог, активные состояния, фокус",
+        "scope": "base",
+        "type": "color",
+        "value": "#008a45"
+      }
+    },
+    {
+      "id": "color.accent-active",
+      "op": "add",
+      "token": {
+        "cssVar": "--accent-active",
+        "id": "color.accent-active",
+        "label": "Active основной зелёной кнопки",
+        "scope": "base",
+        "type": "color",
+        "value": "#006331"
+      }
+    },
+    {
+      "id": "color.accent-glass",
+      "op": "add",
+      "token": {
+        "cssVar": "--accent-glass",
+        "id": "color.accent-glass",
+        "label": "Стеклянный акцент",
+        "scope": "base",
+        "type": "color",
+        "value": "rgba(0, 138, 69, 0.85)"
+      }
+    },
+    {
+      "id": "color.accent-hover",
+      "op": "add",
+      "token": {
+        "cssVar": "--accent-hover",
+        "id": "color.accent-hover",
+        "label": "Hover основной зелёной кнопки",
+        "scope": "base",
+        "type": "color",
+        "value": "#00763b"
+      }
+    },
+    {
+      "id": "color.accent-light",
+      "op": "add",
+      "token": {
+        "cssVar": "--accent-light",
+        "id": "color.accent-light",
+        "label": "Светлый акцент",
+        "scope": "base",
+        "type": "color",
+        "value": "#00a651"
+      }
+    },
+    {
+      "id": "color.accent-soft",
+      "op": "add",
+      "token": {
+        "cssVar": "--accent-soft",
+        "id": "color.accent-soft",
+        "label": "Мягкое выделение и drag-and-drop",
+        "scope": "base",
+        "type": "color",
+        "value": "#e3f6eb"
+      }
+    },
+    {
+      "id": "color.arrow-circle",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.arrow-circle",
+        "label": "Светлый круг стрелки инструмента",
+        "scope": "base",
+        "type": "color",
+        "value": "#e6e7e9"
+      }
+    },
+    {
+      "id": "color.border",
+      "op": "add",
+      "token": {
+        "cssVar": "--border",
+        "id": "color.border",
+        "label": "Функциональные границы",
+        "scope": "base",
+        "type": "color",
+        "value": "#dfe3e6"
+      }
+    },
+    {
+      "id": "color.dark-hover",
+      "op": "add",
+      "token": {
+        "cssVar": "--dark-hover",
+        "id": "color.dark-hover",
+        "label": "Hover тёмных кнопок и CTA",
+        "scope": "base",
+        "type": "color",
+        "value": "#2e3440"
+      }
+    },
+    {
+      "id": "color.dropzone-dash",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.dropzone-dash",
+        "label": "Пунктир dropzone",
+        "scope": "base",
+        "type": "color",
+        "value": "#c9cbd0"
+      }
+    },
+    {
+      "id": "color.illustration-line",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.illustration-line",
+        "label": "Приглушённые линии иллюстраций",
+        "scope": "base",
+        "type": "color",
+        "value": "#a7acb1"
+      }
+    },
+    {
+      "id": "color.nav",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.nav",
+        "label": "Навигация",
+        "scope": "base",
+        "type": "color",
+        "value": "#414448"
+      }
+    },
+    {
+      "id": "color.neutral",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.neutral",
+        "label": "Нейтральная точка отсутствия",
+        "scope": "base",
+        "type": "color",
+        "value": "#92989e"
+      }
+    },
+    {
+      "id": "color.page",
+      "op": "add",
+      "token": {
+        "cssVar": "--page",
+        "id": "color.page",
+        "label": "Фон страницы",
+        "scope": "base",
+        "type": "color",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "id": "color.panel",
+      "op": "add",
+      "token": {
+        "cssVar": "--panel",
+        "id": "color.panel",
+        "label": "Карточки, поля, светлые секции",
+        "scope": "base",
+        "type": "color",
+        "value": "#f4f5f6"
+      }
+    },
+    {
+      "id": "color.panel-strong",
+      "op": "add",
+      "token": {
+        "cssVar": "--panel-strong",
+        "id": "color.panel-strong",
+        "label": "Вторичные поверхности и hover",
+        "scope": "base",
+        "type": "color",
+        "value": "#e9ebed"
+      }
+    },
+    {
+      "id": "color.procurement-gradient-to",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.procurement-gradient-to",
+        "label": "Градиент закупок, конец",
+        "scope": "base",
+        "type": "color",
+        "value": "#094c2b"
+      }
+    },
+    {
+      "id": "color.stats-gradient-from",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.stats-gradient-from",
+        "label": "Градиент статистики, начало",
+        "scope": "base",
+        "type": "color",
+        "value": "#364f40"
+      }
+    },
+    {
+      "id": "color.stats-gradient-to",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.stats-gradient-to",
+        "label": "Градиент статистики, конец",
+        "scope": "base",
+        "type": "color",
+        "value": "#243b2d"
+      }
+    },
+    {
+      "id": "color.success",
+      "op": "add",
+      "token": {
+        "cssVar": "--success",
+        "id": "color.success",
+        "label": "Семантический статус наличия",
+        "scope": "base",
+        "type": "color",
+        "value": "#008a45"
+      }
+    },
+    {
+      "id": "color.surface",
+      "op": "add",
+      "token": {
+        "cssVar": "--surface",
+        "id": "color.surface",
+        "label": "Контрастные карточки, кнопки, формы",
+        "scope": "base",
+        "type": "color",
+        "value": "#ffffff"
+      }
+    },
+    {
+      "id": "color.surface-glass",
+      "op": "add",
+      "token": {
+        "cssVar": "--surface-glass",
+        "id": "color.surface-glass",
+        "label": "Стеклянная поверхность",
+        "scope": "base",
+        "type": "color",
+        "value": "rgba(244, 245, 246, 0.7)"
+      }
+    },
+    {
+      "id": "color.surface-glass-hover",
+      "op": "add",
+      "token": {
+        "cssVar": "--surface-glass-hover",
+        "id": "color.surface-glass-hover",
+        "label": "Hover стеклянной поверхности",
+        "scope": "base",
+        "type": "color",
+        "value": "rgba(255, 255, 255, 0.85)"
+      }
+    },
+    {
+      "id": "color.surface-glass-strong",
+      "op": "add",
+      "token": {
+        "cssVar": "--surface-glass-strong",
+        "id": "color.surface-glass-strong",
+        "label": "Стеклянная поверхность сильная",
+        "scope": "base",
+        "type": "color",
+        "value": "#ffffff99"
+      }
+    },
+    {
+      "id": "color.text",
+      "op": "add",
+      "token": {
+        "cssVar": "--text",
+        "id": "color.text",
+        "label": "Основной текст и тёмные поверхности",
+        "scope": "base",
+        "type": "color",
+        "value": "#141b1f"
+      }
+    },
+    {
+      "id": "color.text-on-dark",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "color.text-on-dark",
+        "label": "Вторичный текст на тёмном фоне",
+        "scope": "base",
+        "type": "color",
+        "value": "rgba(255, 255, 255, 0.72)"
+      }
+    },
+    {
+      "id": "color.text-secondary",
+      "op": "add",
+      "token": {
+        "cssVar": "--text-secondary",
+        "id": "color.text-secondary",
+        "label": "Описания и метаданные",
+        "scope": "base",
+        "type": "color",
+        "value": "#5b6470"
+      }
+    },
+    {
+      "id": "font-size-12",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-12",
+        "scope": "base",
+        "type": "font-size",
+        "value": "12px"
+      }
+    },
+    {
+      "id": "font-size-13",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-13",
+        "scope": "base",
+        "type": "font-size",
+        "value": "13px"
+      }
+    },
+    {
+      "id": "font-size-14",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-14",
+        "scope": "base",
+        "type": "font-size",
+        "value": "14px"
+      }
+    },
+    {
+      "id": "font-size-15",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-15",
+        "scope": "base",
+        "type": "font-size",
+        "value": "15px"
+      }
+    },
+    {
+      "id": "font-size-16",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-16",
+        "scope": "base",
+        "type": "font-size",
+        "value": "16px"
+      }
+    },
+    {
+      "id": "font-size-17",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-17",
+        "scope": "base",
+        "type": "font-size",
+        "value": "17px"
+      }
+    },
+    {
+      "id": "font-size-20",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-20",
+        "scope": "base",
+        "type": "font-size",
+        "value": "20px"
+      }
+    },
+    {
+      "id": "font-size-24",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-24",
+        "scope": "base",
+        "type": "font-size",
+        "value": "24px"
+      }
+    },
+    {
+      "id": "font-size-30",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-30",
+        "scope": "base",
+        "type": "font-size",
+        "value": "30px"
+      }
+    },
+    {
+      "id": "font-size-37",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-37",
+        "scope": "base",
+        "type": "font-size",
+        "value": "37px"
+      }
+    },
+    {
+      "id": "font-size-50-67",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-50-67",
+        "scope": "base",
+        "type": "font-size",
+        "value": "50.67px"
+      }
+    },
+    {
+      "id": "font-size-56",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-56",
+        "scope": "base",
+        "type": "font-size",
+        "value": "56px"
+      }
+    },
+    {
+      "id": "font-size-72",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "font-size-72",
+        "scope": "base",
+        "type": "font-size",
+        "value": "72px"
+      }
+    },
+    {
+      "id": "radius.compact",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "radius.compact",
+        "label": "Компактные изображения, mobile-элементы",
+        "scope": "base",
+        "type": "radius",
+        "value": "8px"
+      }
+    },
+    {
+      "id": "radius.control",
+      "op": "add",
+      "token": {
+        "cssVar": "--radius-control",
+        "id": "radius.control",
+        "label": "Поля, FAQ, небольшие панели",
+        "scope": "base",
+        "type": "radius",
+        "value": "16px"
+      }
+    },
+    {
+      "id": "radius.image",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "radius.image",
+        "label": "Изображения внутри карточек",
+        "scope": "base",
+        "type": "radius",
+        "value": "12px"
+      }
+    },
+    {
+      "id": "radius.large",
+      "op": "add",
+      "token": {
+        "cssVar": "--radius-large",
+        "id": "radius.large",
+        "label": "Хиро, крупные плашки, футер",
+        "scope": "base",
+        "type": "radius",
+        "value": "28px"
+      }
+    },
+    {
+      "id": "radius.none",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "radius.none",
+        "label": "Сброс скругления",
+        "scope": "base",
+        "type": "radius",
+        "value": "0px"
+      }
+    },
+    {
+      "id": "radius.panel",
+      "op": "add",
+      "token": {
+        "cssVar": "--radius-panel",
+        "id": "radius.panel",
+        "label": "Обычные карточки и белая форма",
+        "scope": "base",
+        "type": "radius",
+        "value": "20px"
+      }
+    },
+    {
+      "id": "radius.pill",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "radius.pill",
+        "label": "Кнопки, чипы, статусы",
+        "scope": "base",
+        "type": "radius",
+        "value": "999px"
+      }
+    },
+    {
+      "id": "space-0",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-0",
+        "scope": "base",
+        "type": "space",
+        "value": "0px"
+      }
+    },
+    {
+      "id": "space-12",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-12",
+        "scope": "base",
+        "type": "space",
+        "value": "12px"
+      }
+    },
+    {
+      "id": "space-16",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-16",
+        "scope": "base",
+        "type": "space",
+        "value": "16px"
+      }
+    },
+    {
+      "id": "space-20",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-20",
+        "scope": "base",
+        "type": "space",
+        "value": "20px"
+      }
+    },
+    {
+      "id": "space-24",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-24",
+        "scope": "base",
+        "type": "space",
+        "value": "24px"
+      }
+    },
+    {
+      "id": "space-32",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-32",
+        "scope": "base",
+        "type": "space",
+        "value": "32px"
+      }
+    },
+    {
+      "id": "space-4",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-4",
+        "scope": "base",
+        "type": "space",
+        "value": "4px"
+      }
+    },
+    {
+      "id": "space-40",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-40",
+        "scope": "base",
+        "type": "space",
+        "value": "40px"
+      }
+    },
+    {
+      "id": "space-48",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-48",
+        "scope": "base",
+        "type": "space",
+        "value": "48px"
+      }
+    },
+    {
+      "id": "space-64",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-64",
+        "scope": "base",
+        "type": "space",
+        "value": "64px"
+      }
+    },
+    {
+      "id": "space-8",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-8",
+        "scope": "base",
+        "type": "space",
+        "value": "8px"
+      }
+    },
+    {
+      "id": "space-80",
+      "op": "add",
+      "token": {
+        "cssVar": null,
+        "id": "space-80",
+        "scope": "base",
+        "type": "space",
+        "value": "80px"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "candidateId": "c-f67f5abcc1162dc25c73",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-6f7b8a1175eabbe9577f",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-2e0b13763cb41a3b346f",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-2b4954ff229828c96502",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-1672f92aceb3153fb11e",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-33df84593ccab2c9b1d0",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-254e69d7d19afa4cdfe0",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-2636666fe7da4f642d00",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-ba72b2d7494d8afa0301",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-848c9677d8c8fcb7d8ec",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-a189cd70ca0fc93791c4",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-2f27307ae80dabc183f7",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-c0166582581646a51e21",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-ed3a88e721a4846d691f",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-a3716eb34b1bc26fe44d",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-498df57aecb72d705479",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-06ba618c49d0d19d39da",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-e9fbe7da86b7f60c4116",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-66ec7638910c59c88ab9",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-3ac5f509a010dd8f744c",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-b816d748eae38bb0bda8",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-b85d30c22aa71bfcfb66",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-3c427b6d009ad250d8fa",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-53ff3835382d43aec665",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-de0fc5602713625b3c8c",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-196b271d617e542e0463",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-d7de4de561fcee76bd85",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-f45753e361fe6c4102cb",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-210d48e001c16c040599",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-574b5ad6c577c74d6464",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-0f08acddb4a6b3fc38dd",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-3b10457fd9d3224fb117",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-1c04144e81d26bc59f17",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-43de0095f4a6b28e5b5c",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    },
+    {
+      "candidateId": "c-63272ae63401a9ce11e2",
+      "reason": "Значение вне утверждаемой шкалы; оставлено на пересмотр (см. findings inspect).",
+      "status": "deferred"
+    }
+  ],
+  "draftId": "initial-standard",
+  "kind": "draft",
+  "scanId": "3d84a4f8-035f-4609-b51d-24f7ec4e478a",
+  "schemaVersion": 1
+}
