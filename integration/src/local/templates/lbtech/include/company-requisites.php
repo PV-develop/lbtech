@@ -1,0 +1,1 @@
+<tbody><tr><th scope="row">Организация</th><td>ООО «ЛБТЭК»</td></tr><tr><th scope="row">ИНН / ОГРН</th><td>Данные заказчика</td></tr><tr><th scope="row">Адрес</th><td>Данные заказчика</td></tr></tbody>

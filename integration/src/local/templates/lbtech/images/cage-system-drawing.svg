@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">Габаритный чертёж Cage-системы 30 мм</title>
+  <desc id="desc">Демонстрационная схема с посадочным диаметром 30 миллиметров и четырьмя крепёжными отверстиями</desc>
+  <rect width="960" height="720" fill="#F2F6F3"/>
+  <g fill="none" stroke="#17271E" stroke-width="3">
+    <circle cx="480" cy="350" r="170"/>
+    <circle cx="480" cy="350" r="105"/>
+    <circle cx="300" cy="170" r="18"/>
+    <circle cx="660" cy="170" r="18"/>
+    <circle cx="300" cy="530" r="18"/>
+    <circle cx="660" cy="530" r="18"/>
+  </g>
+  <g fill="none" stroke="#55675A" stroke-width="1.5">
+    <path d="M480 155v390M285 350h390" stroke-dasharray="10 8"/>
+    <path d="M310 585h340M310 565v40M650 565v40"/>
+    <path d="m310 585 18-8v16Zm340 0-18-8v16Z" fill="#55675A" stroke="none"/>
+    <path d="M730 350h90M750 245l70-70M750 245v80M820 165v80"/>
+    <path d="m820 165-8 18h16Zm0 80-8-18h16Z" fill="#55675A" stroke="none"/>
+  </g>
+  <g fill="#17271E" font-family="Inter,Arial,sans-serif">
+    <text x="480" y="620" text-anchor="middle" font-size="24">60,0 мм</text>
+    <text x="845" y="215" text-anchor="middle" font-size="24" transform="rotate(90 845 215)">60,0 мм</text>
+    <text x="480" y="360" text-anchor="middle" font-size="30">Ø 30,0</text>
+    <text x="480" y="90" text-anchor="middle" font-size="20" letter-spacing="3">CAGE 30</text>
+    <text x="480" y="665" text-anchor="middle" font-size="18" fill="#55675A">4 × Ø 4,5 · демонстрационная схема</text>
+  </g>
+</svg>

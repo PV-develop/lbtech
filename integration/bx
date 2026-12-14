@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+if [[ ! -f env-docker/docker-compose.yml ]]; then
+  echo "Окружение не установлено. Сначала запустите tools/bootstrap.sh." >&2
+  exit 1
+fi
+
+exec docker compose \
+  -f env-docker/docker-compose.yml \
+  -f docker-compose.override.yml \
+  "$@"

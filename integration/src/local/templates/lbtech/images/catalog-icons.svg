@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="optomechanics" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 7v2a7 7 0 0 0 14 0V7m-7 9v5m-5 0h10"/></symbol>
+  <symbol id="optical-components" viewBox="0 0 24 24"><path d="m3 18 8-14 10 15-11 2zM11 4l-1 17"/></symbol>
+  <symbol id="scientific-systems" viewBox="0 0 24 24"><rect x="2" y="5" width="7" height="10" rx="1.5"/><rect x="15" y="8" width="7" height="7" rx="1.5"/><path d="M9 10h6M5.5 15v4m13-4v4M2 19h20"/></symbol>
+  <symbol id="fiber-optics" viewBox="0 0 24 24"><path d="M2 18h3c6 0 5-12 12-12h4M5 18c5 0 5-6 12-6h4M5 18h16"/></symbol>
+  <symbol id="motion-control" viewBox="0 0 24 24"><path d="M2 12h20m-5-5 5 5-5 5"/><circle cx="8" cy="12" r="3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="photodetection" viewBox="0 0 24 24"><path d="M3 4v16h18M6 14h3l3-8 3 10 2-5h4"/></symbol>
+  <symbol id="laboratory-tools" viewBox="0 0 24 24"><path d="m8 11 6-8 4 3-6 8zM15 11c5 2 5 8 1 10M5 21h15M4 16h7"/></symbol>
+  <symbol id="quantum-optics" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="micro-nano-optics" viewBox="0 0 24 24"><path d="m3 11 9-5 9 5-9 5zM3 16l9 5 9-5"/></symbol>
+  <symbol id="optical-systems" viewBox="0 0 24 24"><ellipse cx="8" cy="12" rx="3" ry="9"/><ellipse cx="17" cy="12" rx="2.5" ry="6"/><path d="M2 12h3m6 0h3.5m5 0H22"/></symbol>
+  <symbol id="light-sources" viewBox="0 0 24 24"><path d="M6 18h12M7 15a5 5 0 1 1 10 0zM12 3v2M3 7l2 2m16-2-2 2"/></symbol>
+  <symbol id="optical-tables" viewBox="0 0 24 24"><path d="m2 11 12-7 8 4-12 7zM2 11v4l8 5 12-8V8m-12 7v5"/></symbol>
+  <symbol id="modulation" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16M7 7l10 10M17 7 7 17"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+</svg>
