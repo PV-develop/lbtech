@@ -1,6 +1,14 @@
 <?php
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 
+if (in_array($_SERVER["HTTP_HOST"] ?? "", ["lbtech-test.site001.ru", "lbtech-test.site001.ru.swtest.ru"], true)) {
+    AddEventHandler("main", "onBeforeUserLoginByHttpAuth", static function (&$arAuth): void {
+        if (($arAuth["basic"]["username"] ?? "") === "staging") {
+            unset($arAuth["basic"]);
+        }
+    });
+}
+
 if (!function_exists("lbtechIblockId")) {
     function lbtechIblockId(string $code): int
     {
