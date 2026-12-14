@@ -1,7 +1,6 @@
 <?php
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 $this->setFrameMode(true);
-$APPLICATION->IncludeComponent("bitrix:breadcrumb", "main", ["START_FROM" => 0, "PATH" => "", "SITE_ID" => SITE_ID]);
 $heroTitle = $arResult["PROPERTIES"]["HERO_TITLE"]["VALUE"] ?: $arResult["NAME"];
 $heroText = $arResult["PROPERTIES"]["HERO_TEXT"]["VALUE"] ?: $arResult["PREVIEW_TEXT"];
 $image = $arResult["HERO_IMAGE_RESIZED"];
@@ -15,7 +14,7 @@ $isCustom = $arResult["CODE"] === "custom-optics";
   <?php foreach ($capabilities as $index => $capability):
       [$label, $value, $note] = array_pad(explode("|", $capability, 3), 3, "");
   ?>
-  <article class="capability-card<?= $index === 0 ? " capability-card-dark" : "" ?>"><span class="capability-label"><?= htmlspecialcharsbx($label) ?></span><strong class="capability-value capability-value-text"><?= htmlspecialcharsbx($value) ?></strong><p><?= htmlspecialcharsbx($note) ?></p></article>
+  <article class="capability-card<?= $index === 0 ? " capability-card-dark" : "" ?><?= $index === count($capabilities) - 1 ? " capability-card-wide" : "" ?>"><span class="capability-label"><?= htmlspecialcharsbx($label) ?></span><strong class="capability-value capability-value-text"><?= htmlspecialcharsbx($value) ?></strong><p><?= htmlspecialcharsbx($note) ?></p></article>
   <?php endforeach; ?>
 </div></section>
 <?php endif; ?>

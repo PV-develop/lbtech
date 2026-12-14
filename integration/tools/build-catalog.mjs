@@ -299,7 +299,7 @@ if (defined("BX_COMP_MANAGED_CACHE")) {
   if (filename === "subcategory.html") {
     area = area.replace(/<section class="faq-section container internal-section"[\s\S]*?<\/section>/, relatedFaq("О выборе плосковыпуклых линз."));
   }
-  writeFileSync(join(catalogTemplate, target), area);
+  writeFileSync(join(catalogTemplate, target), area.replace(/[ \t]+$/gm, ""));
 }
 
 writeFileSync(join(catalogTemplate, "section.php"), `<?php
@@ -323,7 +323,6 @@ $APPLICATION->SetPageProperty("body_class", "page-inner " . $bodyClass);
 $templateFile = $depth >= 3 ? "section-subcategory.php" : ($depth === 2 ? "section-category.php" : "section-direction.php");
 require $_SERVER["DOCUMENT_ROOT"] . "/" . $this->GetFolder() . "/" . $templateFile;
 ?>
-
 `);
 
 function seriesArea() {

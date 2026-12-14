@@ -1,7 +1,6 @@
 <?php
 if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 $this->setFrameMode(true);
-$APPLICATION->IncludeComponent("bitrix:breadcrumb", "main", ["START_FROM" => 0, "PATH" => "", "SITE_ID" => SITE_ID]);
 $heroTitle = $arResult["PROPERTIES"]["HERO_TITLE"]["VALUE"] ?: $arResult["NAME"];
 $heroText = $arResult["PROPERTIES"]["HERO_TEXT"]["VALUE"] ?: $arResult["PREVIEW_TEXT"];
 $image = $arResult["HERO_IMAGE_RESIZED"];

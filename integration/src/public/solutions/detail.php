@@ -8,8 +8,15 @@ if ($code === "") {
 }
 $APPLICATION->SetPageProperty("use_internal_assets", "Y");
 $APPLICATION->SetPageProperty("body_class", "page-inner page-solution");
+$APPLICATION->AddChainItem("Главная", "/");
 $APPLICATION->AddChainItem("Решения", "/solutions/");
+Bitrix\Main\Loader::includeModule("iblock");
+$element = CIBlockElement::GetList([], ["IBLOCK_ID" => lbtechIblockId("solutions"), "CODE" => $code, "ACTIVE" => "Y"], false, false, ["ID", "NAME"])->Fetch();
+if ($element) {
+    $APPLICATION->AddChainItem($element["NAME"], "");
+}
 require $_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php";
+$APPLICATION->IncludeComponent("bitrix:breadcrumb", "main", ["START_FROM" => 0, "PATH" => "", "SITE_ID" => SITE_ID]);
 $APPLICATION->IncludeComponent("bitrix:news.detail", "solution", [
     "IBLOCK_TYPE" => "lbtech",
     "IBLOCK_ID" => lbtechIblockId("solutions"),
@@ -25,7 +32,7 @@ $APPLICATION->IncludeComponent("bitrix:news.detail", "solution", [
     "FILE_404" => "/404.php",
     "INCLUDE_IBLOCK_INTO_CHAIN" => "N",
     "ADD_SECTIONS_CHAIN" => "N",
-    "ADD_ELEMENT_CHAIN" => "Y",
+    "ADD_ELEMENT_CHAIN" => "N",
     "CACHE_TYPE" => "A",
     "CACHE_TIME" => 3600,
     "CACHE_GROUPS" => "N",
