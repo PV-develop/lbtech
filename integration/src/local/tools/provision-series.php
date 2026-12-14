@@ -4,6 +4,8 @@ if (PHP_SAPI !== "cli") {
 }
 
 try {
+    define("NOT_CHECK_PERMISSIONS", true);
+    define("NO_AGENT_CHECK", true);
     $_SERVER["DOCUMENT_ROOT"] = dirname(__DIR__, 2);
     require $_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php";
     if (!Bitrix\Main\Loader::includeModule("iblock") || !Bitrix\Main\Loader::includeModule("catalog")) {
